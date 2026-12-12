@@ -1,0 +1,4 @@
+playwright==1.66.0
+pypdf==7.0.0
+Pillow==12.3.0
+Markdown==3.11.4

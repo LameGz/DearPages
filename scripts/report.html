@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>拾页 · @@title@@</title>
+<style>
+:root{--paper:#faf9f4;--ink:#1d3a45;--green:#166057;--line:#deddd3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.95 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main,header{max-width:1170px;margin:auto;padding-inline:36px}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line);gap:15px}
+header a{display:flex;align-items:center;gap:12px;font:600 14px/1.6 "Microsoft YaHei",sans-serif;text-decoration:none;color:var(--green)}
+header svg{height:35px;width:35px}
+main{display:grid;grid-template-columns:205px minmax(0,1fr);gap:36px;align-items:start;padding-block:33px 80px}
+nav{position:sticky;top:35px;display:grid;gap:18px;padding:8px 13px 17px 0}
+nav a{color:#315451;font-size:14px;text-decoration:none;line-height:1.7}
+nav a:hover,header a:hover{color:#bf4c32}
+nav b{font-size:12px;letter-spacing:.09em;color:#ad412a}
+article{min-width:0}
+h1,h2,h3{font-family:"Songti SC","Source Han Serif SC",SimSun,serif;line-height:1.43}
+h1{font-size:clamp(26px,3vw,34px);margin:0}
+h2{font-size:25px;border-top:1px solid #cecec1;padding-top:29px;margin-top:42px;scroll-margin:18px}
+h3{font-size:20px;color:#194b44;margin-top:30px}
+h1 + p{font-size:14px;color:#586e69}
+p,li{overflow-wrap:anywhere}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+li::marker{color:#aa4c35}
+a{color:var(--green);text-underline-offset:4px;text-decoration-color:#93b4aa}
+a:focus-visible{outline:3px solid #aa4c35;outline-offset:3px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;padding:16px 0}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border-radius:11px;box-shadow:0 2px 7px #2221,0 8px 25px #33291714}
+.shots figcaption{font-size:13px;color:var(--green);margin-top:12px;text-align:center}
+.scroll{overflow:auto;max-width:100%;margin-block:19px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.78;min-width:620px;text-align:left}
+td,th{vertical-align:top;padding:14px 13px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e5ece7;color:#183e3b;font-weight:600}
+td:first-child,th:first-child{width:22%}
+td:first-child{color:#153b41;font-weight:600}
+code{background:#f0eee4;padding:2px 5px;font-size:.94em}
+@media(max-width:840px){
+ main,header{padding-inline:19px}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 13px}.shots figcaption{font-size:12px}
+ header a{font-size:13px;gap:6px}
+ main{display:block;padding-top:23px}
+ nav{position:static;display:flex;gap:10px 18px;flex-wrap:wrap;margin-bottom:13px}
+ nav a{font-size:13px}
+ nav b{display:none}
+ body{font-size:15px}
+ .scroll{background:linear-gradient(90deg,transparent,#eee)}
+ table{background:var(--paper);font-size:13px}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{font:10pt/1.65 sans-serif;background:#fff;color:#182b2c}
+ main{display:block;padding:0}
+ header,nav{display:none}
+ h1{font-size:21pt}h2{font-size:16pt}h3{font-size:13pt}
+ h1,h2,h3{break-after:avoid}
+ table{font-size:9pt;min-width:0}
+ .scroll{overflow:visible}
+ tr{break-inside:avoid}
+ td,th{padding:8px}
+}
+</style>
+<header><a href="开始使用.html">@@mark@@ 拾页 · 旅行手帐</a><a href="开始使用.html">返回模板样册 ↗</a></header>
+<main><nav aria-label="章节"><b>本页目录</b>@@toc@@</nav><article>@@content@@</article></main>
+</html>

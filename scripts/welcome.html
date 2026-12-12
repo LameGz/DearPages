@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>拾页 · 旅行手帐样册</title>
+<style>
+@font-face{font-family:Shu;src:url("@@brush@@")}
+@font-face{font-family:Note;src:url("@@script@@")}
+@font-face{font-family:Song;src:url("@@book@@")}
+:root{--ink:#193d4b;--green:#216258;--verm:#b8442d;--faint:#d9d9cd;--ash:#4d625f;--paper:#faf9f4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.72 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a,button{font:inherit;text-decoration:none;color:inherit}
+button{border:0;cursor:pointer;background:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--verm);outline-offset:5px}
+img,svg{display:block}
+main,.bar,footer{max-width:1264px;padding-inline:42px;margin:auto}
+.top{border-bottom:1px solid var(--faint)}
+.bar,.brand,.actions,nav,.number,.page-pick,.row,.book-info,.manual h2,footer{display:flex;align-items:center}
+.bar{height:76px;justify-content:space-between}
+.brand{gap:10px;font:37px/1 Shu;white-space:nowrap}
+.brand small{display:inline-block;border-left:1px solid var(--faint);padding-left:18px;margin-left:8px;font:14px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.14em}
+nav{gap:29px;font-size:14px}
+nav a:hover,.manual a:hover,footer a:hover{color:var(--verm)}
+.cover{display:grid;grid-template-columns:43fr 57fr;align-items:center;padding:42px 0 27px;gap:32px}
+.number{gap:14px;color:var(--verm);font:700 12px/1.3 Arial;letter-spacing:.18em}
+.number:before{content:"";height:1px;width:27px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font:clamp(36px,4.43vw,65px)/1.25 Shu,Song,serif;letter-spacing:.018em;margin:28px 0 19px -3px}
+h1 span{position:relative;display:inline-block;white-space:nowrap;z-index:0}
+h1 span:after{content:"";position:absolute;z-index:-1;bottom:5%;left:0;width:88%;height:16%;background:#f5d285;clip-path:polygon(1% 22%,90% 2%,100% 47%,97% 97%,50% 67%,0 87%)}
+.intro>p{font-size:16px;color:var(--ash);line-height:1.93;max-width:393px}
+.actions{gap:12px;margin:27px 0 12px;flex-wrap:wrap}
+.action{display:inline-flex;justify-content:center;gap:12px;align-items:center;border-radius:10px;border:1px solid var(--ink);min-height:48px;padding:12px 21px;font-size:15px;font-weight:600;line-height:1.3;transition:transform .18s}
+.action.primary{background:var(--ink);color:white}
+.action:hover{transform:translateY(-2px)}
+.intro small{font-size:12px;color:#60706b}
+.album{min-width:0}
+.desk{position:relative;border-radius:4px;background-color:#e8e4da;background-image:radial-gradient(#67503521 .8px,transparent .9px),linear-gradient(119deg,#fffdf54d,transparent);background-size:14px 14px,auto;aspect-ratio:1.5;display:flex;justify-content:center;align-items:center;gap:2%;isolation:isolate}
+.desk button{display:block;width:41%;position:relative;transition:transform .25s;box-shadow:0 1px 3px #4b3e3233,1px 12px 22px #473f3030;cursor:zoom-in;z-index:1}
+.desk button img{width:100%;aspect-ratio:148/210}
+.desk button:first-of-type{transform:rotate(-4deg) translateY(-1%);z-index:0}
+.desk button:nth-of-type(2){transform:rotate(3deg) translateY(1%)}
+.desk button:hover{transform:translateY(-3px) rotate(0deg);z-index:2}
+.desk button:after{content:"";z-index:-1;position:absolute;inset:0;transform:translate(1px,2px) rotate(-1deg);background:#fffdf5;box-shadow:0 1px 4px #4139292b}
+.book-info{justify-content:space-between;gap:14px;margin-top:15px}
+.book-info h2{font:21px/1.4 Song,serif}
+.book-info .num{font:20px/1 Note;color:var(--verm);padding-right:9px}
+.page-pick{gap:5px}
+.page-pick button{font:13px/1.3 Arial;border-radius:6px;min-height:30px;padding:6px 9px}
+.page-pick button[aria-pressed=true]{color:var(--paper);background:var(--green)}
+.page-pick button[aria-pressed=false]:hover{background:#e8e6dc}
+#caption{margin-top:6px;font-size:13px;color:var(--ash);min-height:24px}
+.templates{border-top:1px solid var(--faint);padding-top:22px}
+.row{justify-content:space-between;gap:12px;margin-bottom:19px}
+.row h2,.manual h2{font:25px/1.5 Song,serif}
+.row a,.row span{font-size:14px;color:var(--green)}
+#strip{display:grid;gap:18px;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tile{padding:6px 7px 10px;font-size:14px;border-radius:4px;border:1px solid transparent;transition:background .16s;display:block;min-width:0}
+.tile img{width:100%;aspect-ratio:148/210;margin:0 auto 11px;box-shadow:0 3px 9px #35342524}
+.tile[aria-pressed=true]{background:#e1ede7;border-color:#438476;color:#184f46;font-weight:700}
+.tile:hover{background:#eeeae0}
+.manual{margin:48px 0 0;padding:28px 0 35px;border-top:1px solid var(--faint)}
+.manual h2{margin-bottom:28px;gap:12px}
+.manual h2 span{font:25px Note;color:var(--verm)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:38px}
+.steps article h3{font-size:17px;margin-bottom:9px;font-weight:600}
+.steps article b{font:24px Note;color:var(--verm);padding-right:12px}
+.manual p{color:var(--ash);font-size:14px;line-height:1.85}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:31px;margin-bottom:26px}
+.links a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;border-bottom:1px solid var(--faint);padding-bottom:14px}
+.links b{font:19px Song}
+.links span{grid-column:2;grid-row:1/3;font-size:20px}
+.links small{color:var(--ash)}
+.manual p a{color:var(--green);border-bottom:1px solid}
+footer{gap:17px;flex-wrap:wrap;padding-block:24px 42px;border-top:1px solid var(--faint);font-size:13px;color:var(--ash)}
+footer span{margin-right:auto}
+dialog{position:fixed;background:transparent;padding:0;border:none;overflow:visible;max-width:none;max-height:none}
+dialog::backdrop{background:#15272cd9}
+dialog img{width:min(92vw,62vh);width:min(92vw,62dvh);aspect-ratio:148/210;box-shadow:0 12px 35px #0006;cursor:zoom-out}
+dialog button{color:white;display:block;margin:10px auto 0;font-size:15px;text-shadow:0 1px 3px #000}
+@media(max-width:980px){
+ main,.bar,footer{padding-inline:25px}
+ .brand small{display:none}
+ .cover{grid-template-columns:41fr 59fr;gap:18px}
+ .action{padding:10px 13px;font-size:14px}
+ .intro>p{font-size:14px}
+ .actions{gap:8px}
+ #strip{gap:6px}
+ .tile{font-size:12px;padding:5px}
+ .page-pick{gap:2px}
+ .page-pick button{padding:5px 6px}
+ .book-info h2{font-size:18px}
+ .book-info .num{display:none}
+ .steps{grid-template-columns:repeat(2,1fr);gap:25px}
+}
+@media(max-width:760px){
+ main,.bar,footer{padding-inline:19px}
+ .bar{height:60px}
+ .brand{font-size:29px;gap:5px}
+ .brand svg{width:31px;height:31px}
+ nav{gap:18px;font-size:13px}
+ nav a:nth-child(2){display:none}
+ .number{font-size:10px}
+ .cover{display:block;padding-top:26px}
+ h1{font-size:clamp(37px,9vw,58px);margin:16px 0 13px}
+ h1 br{display:block}
+ .intro>p{max-width:none;font-size:14px}
+ .actions{margin:17px 0 6px}
+ .action{flex:1;min-height:42px}
+ .album{margin-top:24px}
+ .book-info{gap:3px}
+ .book-info h2{font-size:16px}
+ .page-pick button{font-size:12px}
+ .row h2,.manual h2{font-size:21px}
+ .row a{font-size:13px}
+ #strip{grid-template-columns:repeat(4,1fr)}
+ .manual{margin:26px 0 0;padding:22px 0 8px}
+ .steps,.links{grid-template-columns:1fr;gap:18px}
+ .manual h2{margin-bottom:20px}
+ .manual p{font-size:14px}
+ footer{margin-top:28px}
+ footer span{width:100%}
+}
+@media(max-width:420px){
+ .cover h1{font-size:clamp(36px,11vw,43px)}
+ h1 br{display:block}
+ .action{gap:5px;padding:9px 7px;font-size:13px}
+ .tile{padding:4px 2px;font-size:11px}
+ .page-pick button{font-size:11px;padding:4px}
+ #caption{font-size:12px}
+ .row,.book-info{flex-wrap:wrap}
+}
+@media(max-width:375px){
+ main,.bar,footer{padding-inline:14px}
+ nav{gap:11px;font-size:12px;white-space:nowrap}
+ .brand{font-size:26px}
+ .bar{height:56px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="#top">@@mark@@ 拾页<small>旅行手帐</small></a>
+<nav aria-label="导航"><a href="#templates">选模板</a><a href="#how">怎么用</a><a href="#print">打印样稿</a><a href="产品规划与开源调研.html">产品规划 ↗</a></nav>
+</div></header>
+<main id="top">
+<section class="cover" id="gallery">
+  <div class="intro">
+    <div class="number">SHIYE &nbsp; / &nbsp; TRAVEL JOURNAL</div>
+    <h1>把这趟旅行，<br><span>装进一本手帐。</span></h1>
+    <p>写下出发和回来的日期，挑几张喜欢的照片，给每一张留句话。挑好版式，就可以印成一本小书。</p>
+    <div class="actions">
+      <a class="action primary" href="拾页-离线版.html">打开离线版 <span aria-hidden="true">↗</span></a>
+      <a class="action" download href="Shiye-0.1.0-android.apk">安卓 APK <span aria-hidden="true">↓</span></a>
+    </div>
+    <small>0.1.0 体验版　·　本地保存　·　无需登录</small>
+  </div>
+  <div class="album">
+    <div class="desk">
+      <button aria-label="放大封面" onclick="zoom(0)"><img id="front" alt="手帐封面"></button>
+      <button aria-label="放大内页" onclick="zoom(day)"><img id="inside" alt="旅行内页"></button>
+    </div>
+    <div class="book-info">
+      <h2 aria-live="polite"><span class="num" id="themeNo"></span><span id="name"></span></h2>
+      <div class="page-pick" aria-label="切换示例日期"></div>
+    </div>
+    <p id="caption"></p>
+  </div>
+</section>
+<section class="templates" id="templates">
+  <div class="row"><h2>八套旅行手帐</h2><a href="pdf/八套手帐模板-封面与内页.pdf">查看 16 页样册 ↗</a></div>
+  <div id="strip" aria-label="手帐模板"></div>
+</section>
+<section id="how" class="manual">
+  <h2>做你的第一本手帐 <span>Four steps</span></h2>
+  <div class="steps">
+    <article><h3><b>01</b>新建一趟旅行</h3><p>打开离线版或安装安卓体验包，点右上角「＋」。输入“我 12 月 2 号到 5 号出去旅游了”，确认起止年份。手机可以用输入法听写。</p></article>
+    <article><h3><b>02</b>选出想留下的照片</h3><p>安卓可授权「按日期查找」。电脑上用「从相册选」或拖入文件。先点星标保留最珍贵的画面，再试「自动选片」。日期有误可点铅笔修改。</p></article>
+    <article><h3><b>03</b>写下那天的事</h3><p>点纸上的照片写一句手记，挑一个表情。想保留完整画面时，在「取景」里选「保留全图」。先给整本选风格，再单独为某一页换模板。</p></article>
+    <article><h3><b>04</b>试印，留一份备份</h3><p>点「打印」，加封面、调留边和每页张数。先按 100% 比例试印一页。点「备份手帐」另存 ZIP，以后从左上角「拾页」导入继续写。</p></article>
+  </div>
+</section>
+<section class="manual" id="print">
+  <h2>从镰仓寄来的样稿 <span>Kamakura</span></h2>
+  <div class="links">
+    <a href="pdf/镰仓手帐-A5.pdf"><b>镰仓，去看海</b><small>A5 · 5 页 · 300 dpi · 零留边</small><span>↗</span></a>
+    <a href="pdf/镰仓手帐-A4双拼.pdf"><b>家用打印双拼版</b><small>A4 横版 · 3 张纸 · 至少 5 mm 留边</small><span>↗</span></a>
+    <a href="八套手帐模板.jpg"><b>八套模板一览</b><small>一张图对照手帐版式</small><span>↗</span></a>
+  </div>
+  <p>行程日期和配文均为创作示例，<a href="第三方许可与摄影出处.txt">摄影师和作品出处</a>随附。双拼版按阅读顺序左右排，单面打印后沿中线裁开。图片版 PDF 方便保留样式，需要再编辑请用 ZIP。</p>
+</section>
+<section class="manual" id="privacy">
+  <h2>记忆保存在你手里</h2>
+  <p>安卓包采用本地开发签名，在 Android 14 模拟器验证。电脑建议用新版 Edge 或 Chrome 直接打开离线版。相册原图不会被修改。手帐保存长边最多 3200 像素的照片副本。收回相册权限不会清除已导入的副本，可从手帐移除照片或在书架删除整本。清理应用或浏览器数据、换设备前请备份。ZIP 含未入选的照片和文字，未加密，分享时建议只发 PDF。</p>
+</section>
+</main>
+<footer><span>拾页　·　2026.12　/　0.1.0</span>
+<a href="产品规划与开源调研.html">产品规划与开源调研 ↗</a><a href="验收记录.html">验收记录 ↗</a><a href="Shiye-0.1.0-source.zip" download>项目源码 ↓</a></footer>
+<dialog id="viewer" aria-label="放大样张"><img alt="样张大图"><button>关闭大图　×</button></dialog>
+<script>
+const library=@@library@@;
+const $=id=>document.getElementById(id)
+let current=0,day=1;
+function pick(item,n,fromStrip){
+  current=item;day=n
+  const t=library[item]
+  $('front').src=t.pages[0];$('inside').src=t.pages[n]
+  $('front').alt=t.name+' · 封面'
+  $('inside').alt=t.name+' · 12 月 '+(n+1)+' 日'
+  $('name').textContent=t.name
+  $('themeNo').textContent='0'+(item+1)
+  $('caption').textContent=t.summary
+  document.querySelectorAll('.tile').forEach((el,k)=>{
+    el.setAttribute('aria-pressed',k===item)
+    el.querySelector('img').src=library[k].pages[n]
+  })
+  document.querySelectorAll('.page-pick button').forEach((el,k)=>el.setAttribute('aria-pressed',k+1===n))
+  if(fromStrip){
+    const top=document.querySelector('.album').getBoundingClientRect().top
+    if(top<0)window.scrollBy({top:top-14,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+  }
+}
+function zoom(i){
+  const v=$('viewer'),pic=v.querySelector('img')
+  pic.src=library[current].pages[i]
+  pic.alt=library[current].name+(i?'内页':'封面')
+  v.showModal()
+}
+$('viewer').addEventListener('click',()=>{ $('viewer').close() })
+library.forEach((t,i)=>{
+ const el=document.createElement('button')
+ el.className='tile';el.setAttribute('aria-label',t.name)
+ const img=new Image();img.alt=''
+ el.append(img,t.name)
+ el.onclick=()=>pick(i,day,true)
+ $('strip').append(el)
+})
+for(let i=1;i<5;i++){
+ const el=document.createElement('button')
+ el.textContent='12.0'+(i+1)
+ el.onclick=()=>pick(current,i,false)
+ document.querySelector('.page-pick').append(el)
+}
+pick(0,1,false)
+</script>
+</body>
+</html>
