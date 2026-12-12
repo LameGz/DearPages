@@ -2,7 +2,7 @@ async()=>{
   const {get,book,paginate,templates}=window.proof
   const wall=document.createElement('div')
   wall.id='wall'
-  wall.style='background:#ccc7bc;display:grid;grid-template-columns:repeat(8,168px);gap:6px;width:max-content;padding:8px'
+  wall.style='background:#ccc7bc;display:grid;grid-template-columns:repeat(12,168px);gap:6px;width:max-content;padding:8px'
   document.body.prepend(wall)
   let count=0
   const photos=book.photos.filter(p=>p.selected)

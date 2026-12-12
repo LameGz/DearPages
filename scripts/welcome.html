@@ -57,7 +57,7 @@ h1 span:after{content:"";position:absolute;z-index:-1;bottom:5%;left:0;width:88%
 .row{justify-content:space-between;gap:12px;margin-bottom:19px}
 .row h2,.manual h2{font:25px/1.5 Song,serif}
 .row a,.row span{font-size:14px;color:var(--green)}
-#strip{display:grid;gap:18px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#strip{display:grid;gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}
 .tile{padding:6px 7px 10px;font-size:14px;border-radius:4px;border:1px solid transparent;transition:background .16s;display:block;min-width:0}
 .tile img{width:100%;aspect-ratio:148/210;margin:0 auto 11px;box-shadow:0 3px 9px #35342524}
 .tile[aria-pressed=true]{background:#e1ede7;border-color:#438476;color:#184f46;font-weight:700}
@@ -150,14 +150,14 @@ dialog button{color:white;display:block;margin:10px auto 0;font-size:15px;text-s
 <main id="top">
 <section class="cover" id="gallery">
   <div class="intro">
-    <div class="number">SHIYE &nbsp; / &nbsp; TRAVEL JOURNAL</div>
+    <div class="number">DEARPAGES &nbsp; / &nbsp; TRAVEL JOURNAL</div>
     <h1>把这趟旅行，<br><span>装进一本手帐。</span></h1>
-    <p>写下出发和回来的日期，挑几张喜欢的照片，给每一张留句话。挑好版式，就可以印成一本小书。</p>
+    <p>写下出发和回来的日期，挑几张喜欢的照片，给每一张留句话。贴上车票和自己剪的邮票，印成一本小书。</p>
     <div class="actions">
       <a class="action primary" href="拾页-离线版.html">打开离线版 <span aria-hidden="true">↗</span></a>
-      <a class="action" download href="Shiye-0.1.0-android.apk">安卓 APK <span aria-hidden="true">↓</span></a>
+      <a class="action" download href="DearPages-0.2.0-android.apk">安卓 APK <span aria-hidden="true">↓</span></a>
     </div>
-    <small>0.1.0 体验版　·　本地保存　·　无需登录</small>
+    <small>0.2.0 体验版　·　本地保存　·　无需登录</small>
   </div>
   <div class="album">
     <div class="desk">
@@ -172,7 +172,7 @@ dialog button{color:white;display:block;margin:10px auto 0;font-size:15px;text-s
   </div>
 </section>
 <section class="templates" id="templates">
-  <div class="row"><h2>八套旅行手帐</h2><a href="pdf/八套手帐模板-封面与内页.pdf">查看 16 页样册 ↗</a></div>
+  <div class="row"><h2>十二套旅行手帐</h2><a href="pdf/十二套手帐模板-封面与内页.pdf">查看 24 页样册 ↗</a></div>
   <div id="strip" aria-label="手帐模板"></div>
 </section>
 <section id="how" class="manual">
@@ -180,26 +180,29 @@ dialog button{color:white;display:block;margin:10px auto 0;font-size:15px;text-s
   <div class="steps">
     <article><h3><b>01</b>新建一趟旅行</h3><p>打开离线版或安装安卓体验包，点右上角「＋」。输入“我 12 月 2 号到 5 号出去旅游了”，确认起止年份。手机可以用输入法听写。</p></article>
     <article><h3><b>02</b>选出想留下的照片</h3><p>安卓可授权「按日期查找」。电脑上用「从相册选」或拖入文件。先点星标保留最珍贵的画面，再试「自动选片」。日期有误可点铅笔修改。</p></article>
-    <article><h3><b>03</b>写下那天的事</h3><p>点纸上的照片写一句手记，挑一个表情。想保留完整画面时，在「取景」里选「保留全图」。先给整本选风格，再单独为某一页换模板。</p></article>
+    <article><h3><b>03</b>配文和贴纸</h3><p>点照片配文、调整取景。点「贴纸」试试「帮我搭配」，拖动位置，拉角旋转缩放。选「自制」能用照片剪邮票，也可以导入透明 PNG。</p></article>
     <article><h3><b>04</b>试印，留一份备份</h3><p>点「打印」，加封面、调留边和每页张数。先按 100% 比例试印一页。点「备份手帐」另存 ZIP，以后从左上角「拾页」导入继续写。</p></article>
   </div>
 </section>
 <section class="manual" id="print">
   <h2>从镰仓寄来的样稿 <span>Kamakura</span></h2>
   <div class="links">
+    <a href="pdf/贴纸旅行手帐-A5.pdf"><b>四天，四种新模板</b><small>贴纸样书 · A5 · 5 页 · 300 dpi</small><span>↗</span></a>
+    <a href="贴纸旅行手帐-可编辑.zip" download><b>可编辑贴纸样书</b><small>在「拾页 → 导入备份」中打开</small><span>↓</span></a>
+    <a href="贴纸簿.jpg"><b>打开贴纸簿</b><small>5 组图案 · 共 40 枚</small><span>↗</span></a>
     <a href="pdf/镰仓手帐-A5.pdf"><b>镰仓，去看海</b><small>A5 · 5 页 · 300 dpi · 零留边</small><span>↗</span></a>
     <a href="pdf/镰仓手帐-A4双拼.pdf"><b>家用打印双拼版</b><small>A4 横版 · 3 张纸 · 至少 5 mm 留边</small><span>↗</span></a>
-    <a href="八套手帐模板.jpg"><b>八套模板一览</b><small>一张图对照手帐版式</small><span>↗</span></a>
+    <a href="十二套手帐模板.jpg"><b>十二套模板一览</b><small>一张图对照手帐版式</small><span>↗</span></a>
   </div>
   <p>行程日期和配文均为创作示例，<a href="第三方许可与摄影出处.txt">摄影师和作品出处</a>随附。双拼版按阅读顺序左右排，单面打印后沿中线裁开。图片版 PDF 方便保留样式，需要再编辑请用 ZIP。</p>
 </section>
 <section class="manual" id="privacy">
   <h2>记忆保存在你手里</h2>
-  <p>安卓包采用本地开发签名，在 Android 14 模拟器验证。电脑建议用新版 Edge 或 Chrome 直接打开离线版。相册原图不会被修改。手帐保存长边最多 3200 像素的照片副本。收回相册权限不会清除已导入的副本，可从手帐移除照片或在书架删除整本。清理应用或浏览器数据、换设备前请备份。ZIP 含未入选的照片和文字，未加密，分享时建议只发 PDF。</p>
+  <p>安卓包采用本地开发签名，在 Android 14 模拟器验证。电脑建议用新版 Edge 或 Chrome 直接打开离线版。相册原图不会被修改。手帐保存长边最多 3200 像素的照片副本。收回相册权限不会清除已导入的副本，可从手帐移除照片或在书架删除整本。清理应用或浏览器数据、换设备前请备份。ZIP 含自制贴纸、未入选照片和文字，未加密，分享时建议只发 PDF。</p>
 </section>
 </main>
-<footer><span>拾页　·　2026.12　/　0.1.0</span>
-<a href="产品规划与开源调研.html">产品规划与开源调研 ↗</a><a href="验收记录.html">验收记录 ↗</a><a href="Shiye-0.1.0-source.zip" download>项目源码 ↓</a></footer>
+<footer><span>拾页　·　2026.12　/　0.2.0</span>
+<a href="产品规划与开源调研.html">产品规划与开源调研 ↗</a><a href="验收记录.html">验收记录 ↗</a><a href="DearPages-0.2.0-source.zip" download>项目源码 ↓</a></footer>
 <dialog id="viewer" aria-label="放大样张"><img alt="样张大图"><button>关闭大图　×</button></dialog>
 <script>
 const library=@@library@@;
@@ -212,7 +215,7 @@ function pick(item,n,fromStrip){
   $('front').alt=t.name+' · 封面'
   $('inside').alt=t.name+' · 12 月 '+(n+1)+' 日'
   $('name').textContent=t.name
-  $('themeNo').textContent='0'+(item+1)
+  $('themeNo').textContent=String(item+1).padStart(2,'0')
   $('caption').textContent=t.summary
   document.querySelectorAll('.tile').forEach((el,k)=>{
     el.setAttribute('aria-pressed',k===item)

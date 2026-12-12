@@ -41,6 +41,7 @@ export function cancellation(d:Pen,x:number,y:number,size:number,date:string,col
 }
 // Perforated stamp with an original railway or mountain illustration.
 export function stamp(d:Pen,x:number,y:number,scale=1,angle=8,train=false){
+  d.avoid(x,y,158*scale,178*scale)
   const sea='#6babb0',blue='#226482',white='#fffcf1'
   d.at(x,y,angle,()=>{
     d.shadow(()=>{
@@ -84,6 +85,7 @@ export function stamp(d:Pen,x:number,y:number,scale=1,angle=8,train=false){
   },scale)
 }
 export function flower(d:Pen,x:number,y:number,scale=1,col='#f48b74',angle=0){
+  d.avoid(x,y,72*scale,72*scale)
   d.at(x,y,angle,()=>{
     for(let i=0;i<7;i++)d.at(0,0,i*360/7,()=>d.ellipse(0,-21,10.5,17,col,'#4e3d2c',2))
     d.dot(0,0,14,'#ffcc49','#4e3d2c',2)

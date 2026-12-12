@@ -1,4 +1,4 @@
-export type Theme = 'scrap' | 'press' | 'film' | 'post' | 'mood' | 'quiet' | 'field' | 'atlas'
+export type Theme = 'scrap' | 'press' | 'film' | 'post' | 'mood' | 'quiet' | 'field' | 'atlas' | 'ticket' | 'comic' | 'dream' | 'weekly'
 export type Mood = 'sun' | 'calm' | 'love' | 'wow' | 'rain' | 'tired'
 export type TimeSource = 'exif' | 'media' | 'name' | 'modified' | 'manual' | 'demo' | 'unknown'
 export type PageKind = 'cover' | 'day' | 'notes'
@@ -27,7 +27,21 @@ export interface Photo {
   demo?: string
   thumb: string
 }
+export interface Sticker {
+  id: string
+  kind: string
+  x: number
+  y: number
+  scale: number
+  rotate: number
+  text?: string
+  imageId?: string
+  preset?: boolean
+}
+export type Cutout={id:string;thumb:string}
 export interface Book {
+  cuts?: Cutout[]
+  stickers?: Record<string,Sticker[]>
   id: string
   title: string
   place: string
@@ -67,7 +81,8 @@ export interface Template {
   latin: string
 }
 export type Images = Map<string,HTMLImageElement>
-export interface Box {x:number;y:number;w:number;h:number;angle?:number;id:string}
+export interface Rect {x:number;y:number;w:number;h:number}
+export interface Box extends Rect {angle?:number;id:string}
 export interface PrintOptions {
   size:'a5'|'a4'|'two'
   margin:number

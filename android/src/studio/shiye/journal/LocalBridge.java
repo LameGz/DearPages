@@ -41,7 +41,7 @@ final class LocalBridge {
     private final MainActivity owner;
     private final ContentResolver resolver;
     private final Map<String,Uri> tokens=new HashMap<>();
-    private boolean archive;
+    private boolean archive,cutout;
     private String reading;
     private InputStream stream;
     private long offset;
@@ -63,8 +63,9 @@ final class LocalBridge {
         int n;
         while((n=in.read(b))!=-1)out.write(b,0,n);
     }
-    @JavascriptInterface public void choose(){owner.runOnUiThread(()->owner.pick(false));}
-    @JavascriptInterface public void chooseBackup(){owner.runOnUiThread(()->owner.pick(true));}
+    @JavascriptInterface public void choose(){owner.runOnUiThread(()->owner.pick(false,false));}
+    @JavascriptInterface public void chooseCut(){owner.runOnUiThread(()->owner.pick(false,true));}
+    @JavascriptInterface public void chooseBackup(){owner.runOnUiThread(()->owner.pick(true,false));}
     @JavascriptInterface public void scan(String first,String last){owner.runOnUiThread(()->owner.startScan(first,last));}
 
     private static long date(Cursor c,String key){
@@ -87,8 +88,8 @@ final class LocalBridge {
         String json=new JSONObject().put("items",items).put("action",action).put("limited",limited).toString();
         owner.js("window.shiyeIncoming(JSON.parse("+JSONObject.quote(json)+"))");
     }
-    synchronized void selected(List<Uri> uris,boolean isArchive)throws Exception{
-        release();archive=isArchive;
+    synchronized void selected(List<Uri> uris,boolean isArchive,boolean isCut)throws Exception{
+        release();archive=isArchive;cutout=isCut;
         JSONArray items=new JSONArray();
         for(Uri uri:uris){
             if(!"content".equals(uri.getScheme()))continue;
@@ -103,7 +104,7 @@ final class LocalBridge {
                 }
             }catch(Exception ignored){}
             items.put(entry(uri,name,taken,modified));
-            if(isArchive)break;
+            if(isArchive||cutout)break;
         }
         announce(items,isArchive?"backup":"picked",false);
     }
@@ -152,7 +153,7 @@ final class LocalBridge {
         transfer=null;
     }
     @JavascriptInterface public synchronized void release(){
-        closeInput();tokens.clear();original="";
+        closeInput();tokens.clear();original="";cutout=false;
     }
     private static final Pattern DATE=Pattern.compile("(?:^|[^0-9])((?:19|20|21)[0-9]{2})[:./-]?([0-9]{2})[:./-]?([0-9]{2})");
     private static LocalDate extractDay(String s){
@@ -178,19 +179,19 @@ final class LocalBridge {
         Bitmap decoded=ImageDecoder.decodeBitmap(ImageDecoder.createSource(resolver,uri),(decoder,info,source)->{
             decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
             Size size=info.getSize();int w=size.getWidth(),h=size.getHeight();
-            double ratio=Math.min(1.0,3200.0/Math.max(w,h));
+            double ratio=Math.min(1.0,(cutout?1536.0:3200.0)/Math.max(w,h));
             if(ratio<1.0)decoder.setTargetSize(Math.max(1,(int)Math.round(w*ratio)),Math.max(1,(int)Math.round(h*ratio)));
         });
         Bitmap normalized=decoded;
         try{
-            if(decoded.hasAlpha()){
+            if(!cutout&&decoded.hasAlpha()){
                 normalized=Bitmap.createBitmap(decoded.getWidth(),decoded.getHeight(),Bitmap.Config.ARGB_8888);
                 Canvas target=new Canvas(normalized);
                 target.drawColor(Color.WHITE);target.drawBitmap(decoded,0f,0f,null);
             }
             transfer=File.createTempFile("shiye-image-",".tmp",owner.getCacheDir());
             try(OutputStream out=new FileOutputStream(transfer)){
-                if(!normalized.compress(Bitmap.CompressFormat.JPEG,94,out))throw new IOException();
+                if(!normalized.compress(cutout?Bitmap.CompressFormat.PNG:Bitmap.CompressFormat.JPEG,94,out))throw new IOException();
             }
         }finally{
             if(normalized!=decoded)normalized.recycle();

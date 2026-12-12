@@ -1,7 +1,7 @@
 import type {ComponentChildren,JSX} from 'preact'
 import {useEffect,useLayoutEffect,useRef,useState} from 'preact/hooks'
 import {X,ImageOff,ChevronLeft,ChevronRight,BookOpen,Maximize2,PanelsTopLeft,PanelTopClose} from 'lucide-preact'
-import type {Book,Sheet,Box,Photo,Mood} from './types.ts'
+import type {Book,Sheet,Box,Rect,Photo,Mood} from './types.ts'
 import {pageImages} from './storage.ts'
 import {paint} from './templates/render.ts'
 import {W,H} from './templates/draw.ts'
@@ -58,20 +58,22 @@ export function Faces({value,change,compact=false}:{value:Mood|'';change:(m:Mood
     </button>)}</div>
 }
 function drawKey(book:Book,p:Sheet,width:number){
- return JSON.stringify([book.title,book.place,book.from,book.to,book.demo,p.kind,p.theme,p.number,p.total,p.day,p.date,p.part,p.heading,p.noteText,width,p.photos.map(v=>[v.id,v.fit,v.x,v.y,v.zoom,v.caption,v.mood,v.clock])])
+ return JSON.stringify([book.stickers?.[p.key],book.title,book.place,book.from,book.to,book.demo,p.kind,p.theme,p.number,p.total,p.day,p.date,p.part,p.heading,p.noteText,width,p.photos.map(v=>[v.id,v.fit,v.x,v.y,v.zoom,v.caption,v.mood,v.clock])])
 }
-export function Art({book,sheet,width=840,onPhoto,mini=false,label,showFocus}:{book:Book;sheet:Sheet;width?:number;onPhoto?:(p:Photo)=>void;mini?:boolean;label?:string;showFocus?:string}){
+export function Art({book,sheet,width=840,onPhoto,mini=false,label,showFocus,onBoxes,baseOnly=false}:{onBoxes?:(boxes:Box[],avoid:Rect[])=>void;baseOnly?:boolean;book:Book;sheet:Sheet;width?:number;onPhoto?:(p:Photo)=>void;mini?:boolean;label?:string;showFocus?:string}){
   const ref=useRef<HTMLCanvasElement>(null)
   const [zones,setZones]=useState<Box[]>([])
   const [error,setError]=useState('')
-  const needed=drawKey(book,sheet,width)
+  const needed=drawKey(baseOnly?{...book,stickers:undefined}:book,sheet,width)
   useEffect(()=>{
     let live=true
     const draw=async()=>{
       try{
-        const images=await pageImages(sheet.photos,mini?'thumb':width>1410?'full':'preview')
+        const images=await pageImages(sheet.photos,mini?'thumb':width>1410?'full':'preview',baseOnly?[]:book.stickers?.[sheet.key])
         if(!live||!ref.current)return
-        const boxes=paint(ref.current,book,sheet,images,width)
+        const avoid:Rect[]=[]
+        const boxes=paint(ref.current,book,sheet,images,width,baseOnly,onBoxes?avoid:undefined)
+        onBoxes?.(boxes,avoid)
         ref.current.dataset.rendered=sheet.theme
         setError('')
         if(onPhoto||showFocus)setZones(boxes)
@@ -83,7 +85,7 @@ export function Art({book,sheet,width=840,onPhoto,mini=false,label,showFocus}:{b
       observer.observe(ref.current)
     }else draw()
     return ()=>{live=false;observer?.disconnect()}
-  },[needed,!!onPhoto,showFocus])
+  },[needed,!!onPhoto,showFocus,baseOnly])
   return <div class={'art'+(mini?' mini':'')}>
     <canvas ref={ref} width={148} height={210} role="img" aria-label={label||sheet.heading+' · 第 '+sheet.number+' 页'} />
     {!mini&&!error&&<span class="art-wait" aria-hidden="true">正在排版…</span>}

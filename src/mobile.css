@@ -22,7 +22,7 @@
  .new-button svg,.export-button svg{width:16px;height:16px}
  .workspace{display:flex;flex-direction:column;min-height:0}
  .stage{display:none}
- .tab-templates .stage{display:flex;flex:1;background-size:14px 14px,auto}
+ .tab-templates .stage,.tab-stickers .stage{display:flex;flex:1;background-size:14px 14px,auto}
  .stage-actions{display:flex;justify-content:flex-end;gap:0}
  .stage-actions .icon{height:32px;width:32px}
  .stage-bar{padding:0 10px 0 17px}
@@ -41,13 +41,13 @@
  .sheet-nav .page-position{min-width:72px;justify-content:center;font-size:12px}
  .sheet-nav.reading{background:var(--paper);border-radius:30px;padding:3px 15px}
  .tools{flex:1;flex-direction:column-reverse;border-left:0}
- .tab-templates .tools{flex:0 0 calc(var(--picker) + var(--dock) + var(--safe));border-radius:18px 18px 0 0;position:relative;box-shadow:0 -2px 16px #30271609}
+ .tab-templates .tools,.tab-stickers .tools{flex:0 0 calc(var(--picker) + var(--dock) + var(--safe));border-radius:18px 18px 0 0;position:relative;box-shadow:0 -2px 16px #30271609}
  .tools>nav{height:calc(var(--dock) + var(--safe));border-top:1px solid var(--line);border-bottom:0;padding:0 4px var(--safe);box-shadow:0 -4px 14px #1b252603;background:var(--paper);z-index:1}
  .tools>nav button{flex-direction:column;gap:4px;font-size:11.5px}
  .tools>nav button svg{width:21px;height:21px}
  .tools>nav button.active:after{top:-1px;bottom:auto;left:33%;right:33%;height:2.5px}
  .panel{padding:0 17px 24px}
- .tab-templates .panel{padding:0;overflow:hidden;height:var(--picker)}
+ .tab-templates .panel,.tab-stickers .panel{padding:0;overflow:hidden;height:var(--picker)}
  .template-panel{height:100%;display:flex;flex-direction:column}
  .template-panel .panel-header{padding:6px 16px 4px;flex-shrink:0;height:43px}
  .template-panel .panel-header h2{font-size:15px;gap:7px}
@@ -97,7 +97,7 @@
  .toast{bottom:calc(var(--dock) + var(--safe) + 12px)}
  .contents-modal .page-scroll{grid-template-columns:repeat(3,1fr);gap:16px;padding:17px}
  .modal .page-list{min-height:160px}
- .tab-templates .callout.alert{position:absolute;z-index:4;left:0;right:0;top:0}
+ .tab-templates .callout.alert,.tab-stickers .callout.alert{position:absolute;z-index:4;left:0;right:0;top:0}
 }
 @media(max-width:460px){
  .new-button span{display:none}

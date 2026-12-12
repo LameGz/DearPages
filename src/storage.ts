@@ -1,5 +1,5 @@
 import {openDB,type DBSchema} from 'idb'
-import type {Photo,Book,Images} from './types.ts'
+import type {Photo,Book,Images,Sticker} from './types.ts'
 import {demoBook} from './demo.ts'
 import {demoURL,loadImage,fontsReady} from './assets.ts'
 
@@ -38,6 +38,8 @@ export async function saveBook(b:Book){
   const next:StoredBook=snapshot(b)
   const known=new Set(prior?.detached)
   if(prior)for(const p of prior.photos)if(!p.demo)known.add(p.id)
+  for(const p of prior?.cuts||[])known.add(p.id)
+  for(const p of b.cuts||[])known.delete(p.id)
   for(const p of b.photos)known.delete(p.id)
   if(known.size)next.detached=Array.from(known)
   await Promise.all([books.put(next,b.id),tx.objectStore('settings').put(b.id,'current'),tx.done])
@@ -56,6 +58,7 @@ export async function deleteBook(book:Book){
   const tx=(await db).transaction(['books','images'],'readwrite')
   const saved=await tx.objectStore('books').get(book.id)
   const ids=new Set([...(saved?.detached||[]),...book.photos.filter(p=>!p.demo).map(p=>p.id),...(saved?.photos||[]).filter(p=>!p.demo).map(p=>p.id)])
+  for(const p of [...book.cuts||[],...saved?.cuts||[]])ids.add(p.id)
   await Promise.all([tx.objectStore('books').delete(book.id),...Array.from(ids,key=>tx.objectStore('images').delete(key)),tx.done])
   clearCache()
 }
@@ -76,7 +79,7 @@ const MEM_LIMIT=34_000_000
 let pixels=0
 const weights=new Map<string,number>()
 export function clearCache(){cache.clear();weights.clear();pixels=0}
-export async function imageFor(p:Photo,full=false){
+export async function imageFor(p:Pick<Photo,'id'|'demo'>,full=false){
   const key=p.id+(full?':full':':preview')
   const known=cache.get(key)
   if(known){cache.delete(key);cache.set(key,known);return known}
@@ -107,12 +110,13 @@ export async function imageFor(p:Photo,full=false){
   cache.set(key,request)
   return request
 }
-export async function pageImages(photos:Photo[],quality:'full'|'preview'|'thumb'='preview'):Promise<Images>{
+export async function pageImages(photos:Photo[],quality:'full'|'preview'|'thumb'='preview',stickers:Sticker[]=[]):Promise<Images>{
   await fontsReady()
   const map:Images=new Map()
   for(const p of photos){
     const im=quality==='thumb'&&!p.demo?await loadImage(p.thumb):await imageFor(p,quality==='full')
     map.set(p.id,im)
   }
+  for(const {imageId} of stickers)if(imageId&&!map.has(imageId))map.set(imageId,await imageFor({id:imageId},true))
   return map
 }

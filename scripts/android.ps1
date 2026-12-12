@@ -16,7 +16,7 @@ $classes=Join-Path $dir 'classes'
 $dex=Join-Path $dir 'dex'
 $generated=Join-Path $dir 'generated'
 $keys=Join-Path $root 'build\keys'
-$apk=Join-Path $root 'output\Shiye-0.1.0-android.apk'
+$apk=Join-Path $root 'output\DearPages-0.2.0-android.apk'
 New-Item -ItemType Directory -Path $dir,$dex,$classes,$keys,$generated,'output' -Force | Out-Null
 $key=Join-Path $keys 'dev.keystore'
 if(!(Test-Path -LiteralPath $key)){

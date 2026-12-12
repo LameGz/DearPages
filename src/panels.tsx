@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'preact/hooks'
-import {ArrowDown,ArrowUp,CalendarDays,Check,ChevronRight,ImagePlus,Images,LayoutTemplate,PenLine,Plus,Printer,Star,WandSparkles} from 'lucide-preact'
+import {ArrowDown,ArrowUp,CalendarDays,Check,ChevronRight,ImagePlus,Images,LayoutTemplate,PenLine,Plus,Printer,Star,Sticker,WandSparkles} from 'lucide-preact'
 import {Art,Faces} from './ui.tsx'
 import {templates,templateById} from './templates/catalog.ts'
 import {paginate,picked,inRange,yearSpan,extra,brief,weekday,dayLabel} from './templates/paginate.ts'
@@ -8,12 +8,12 @@ import {sourceNames} from './dates.ts'
 import type {Book,Photo,Sheet,Theme} from './types.ts'
 import {native} from './native.ts'
 
-export type Tab='templates'|'photos'|'notes'|'print'
-export const tabs=[{id:'templates',label:'模板',icon:LayoutTemplate},{id:'photos',label:'选片',icon:Images},{id:'notes',label:'配文',icon:PenLine},{id:'print',label:'打印',icon:Printer}] as const
+export type Tab='templates'|'photos'|'notes'|'stickers'|'print'
+export const tabs=[{id:'templates',label:'模板',icon:LayoutTemplate},{id:'photos',label:'选片',icon:Images},{id:'notes',label:'配文',icon:PenLine},{id:'stickers',label:'贴纸',icon:Sticker},{id:'print',label:'打印',icon:Printer}] as const
 export type Change=(patch:Partial<Book>,key?:string)=>void
 const sample=demoBook(),example=paginate(sample)[0]
 
-export function Templates({book,page,choose,scope,setScope}:{book:Book;page?:Sheet;choose:(id:Theme)=>void;scope:boolean;setScope:(v:boolean)=>void}){
+export function Templates({book,page,choose,scope,setScope,decorate}:{decorate:()=>void;book:Book;page?:Sheet;choose:(id:Theme)=>void;scope:boolean;setScope:(v:boolean)=>void}){
   const chosen=page?.theme||book.theme
   const current=page||example
   const b=page?book:sample
@@ -25,6 +25,7 @@ export function Templates({book,page,choose,scope,setScope}:{book:Book;page?:She
   return <div class="template-panel">
     <div class="panel-header">
       <h2>手帐模板<small>{templates.length} 款</small></h2>
+      {page&&<button class="link quick-dress" onClick={decorate} title="按当前模板搭配两枚贴纸"><WandSparkles size={15}/>配贴纸</button>}
       <div class="seg scope"><button aria-pressed={!scope} onClick={()=>setScope(false)}>整本</button><button disabled={!page} aria-pressed={scope} onClick={()=>setScope(true)}>本页</button></div>
     </div>
     <p class="template-note">{page?templateById[chosen].summary:'先用示例看版式，选好照片后会自动换图。'}</p>

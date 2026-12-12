@@ -3,8 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="docs/showcase/kamakura.pdf"><strong>翻阅 A5 样书</strong></a>　·　
-  <a href="docs/showcase/templates.jpg">八套模板</a>　·　
+  <a href="https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-android.apk"><strong>下载 Android 预览版</strong></a>　·　
+  <a href="https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-offline.html">桌面离线版</a>　·　
+  <a href="https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-kamakura.pdf">翻阅样书</a>　·　
   <a href="docs/开发指南.md">开发指南</a>　·　
   <a href="docs/English.md">English</a>
 </p>
@@ -19,11 +20,33 @@
 
 在 Android 手机上选片、写字，也可以把手帐带到电脑上继续编辑。照片和草稿都留在设备里，无需注册或配置 API 密钥。
 
-## 同一趟旅行，八种写法
+## 先试一页
 
-[《镰仓，去看海》](docs/showcase/kamakura.pdf) 是应用内置的四天示例。下图用同一组照片和文字，展示八套模板如何处理封面与内页。
+[0.2.0 预览版](https://github.com/LameGz/DearPages/releases/tag/v0.2.0) 新增四套旅行模板和 40 枚贴纸。翻开[第一天的手帐](docs/showcase/day-one.jpg)，车票上就有当天的日期和地点。
 
-[![晴日拼贴、旅行画报、胶片放映室、见字如面、心情晴雨表、留白写真、山野采集、蓝调索引](docs/showcase/templates.jpg)](docs/showcase/templates.jpg)
+<p align="center">
+  <img src="docs/实测/android-7.png" width="30%" alt="覆盖安装后的 Android 版，贴纸样书的沿途票根封面">
+  <img src="docs/实测/android-8.png" width="30%" alt="在白日梦剪贴的车站照片旁贴一张当地车票">
+  <img src="docs/实测/android-9.png" width="30%" alt="在自制贴纸里导入透明 PNG">
+</p>
+
+1. 手机安装 [Android APK](https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-android.apk)，或在电脑上用 Edge / Chrome 打开下载好的[离线网页](https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-offline.html)。
+2. 下载[可编辑样书 ZIP](https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-journal.zip)。保留压缩包，打开拾页，点左上角「拾页 → 导入备份」。翻到第一天，点「贴纸」就能把车票挪到喜欢的位置。
+3. 换一页，点「模板 → 配贴纸」。拾页会沿照片边缘找空位，避开文字和已有贴纸。点「换一组」只换自动搭配的部分，自己挪过或改过字的会留下。
+
+### 这张贴纸，只有这趟旅行才有
+
+想把车站、早餐或一只路过的猫贴进书里？在「贴纸 → 自制 → 做贴纸」中选本页照片或从设备导入。剪成邮票、圆片、拍立得，也能用手指画轮廓，或保留透明 PNG 的原样。
+
+[![拾页的 40 枚贴纸，含票纸、手写字贴、胶带、旅行、美食和自然](docs/showcase/stickers.jpg)](docs/showcase/stickers.jpg)
+
+拖动贴纸，拉右下角或用双指旋转缩放。选中便签、气泡或字条可以改字。「本页」可以选中被遮住的贴纸，也能找回因重新分页或隐藏封面暂存的贴纸。每页最多 24 枚，每册可存 40 枚自制贴纸。
+
+## 同一趟旅行，十二种写法
+
+[《镰仓，去看海》](docs/showcase/kamakura.pdf) 是应用内置的四天示例。下图对照十二种内页，另有 [24 页封面与内页样册](https://github.com/LameGz/DearPages/releases/download/v0.2.0/DearPages-0.2.0-templates.pdf)。
+
+[![晴日拼贴、沿途票根、白日梦剪贴、分格漫游、那天星期几、旅行画报、胶片放映室、见字如面、心情晴雨表、留白写真、山野采集、蓝调索引](docs/showcase/templates.jpg)](docs/showcase/templates.jpg)
 
 一整本可以沿用同一种纸张和字体，也可以只换一页。比如，白天的电车站用「晴日拼贴」，晚上的街巷换成「胶片放映室」。每页放 1 至 3 张照片，横竖图混排，写得长了会自动续页。
 
@@ -67,10 +90,10 @@ npm run dev
 | 命令 | 用途 |
 | --- | --- |
 | `npm run build` | 检查类型，生成单文件 `output/拾页-离线版.html`，用 Edge 或 Chrome 打开 |
-| `npm test` | 检查日期识别、选片、分页和长文排版 |
+| `npm test` | 检查日期识别、选片、分页、贴纸变换和备份兼容性 |
 | `npm run android` | 在 Windows 上构建开发签名的 Android 体验包 |
 
-安卓构建使用 PowerShell 7、JDK 21、Android SDK Platform 34 和 Build Tools 36.1.0。详见[构建步骤与代码导览](docs/开发指南.md)。当前体验版已在 Windows Edge 和 Android 14 模拟器上验证，真机兼容性与实体打印效果仍待验证。
+安卓构建使用 PowerShell 7、JDK 21、Android SDK Platform 34 和 Build Tools 36.1.0。详见[构建步骤与代码导览](docs/开发指南.md)。当前 APK 使用开发签名，最低声明 Android 9，需要较新的系统 WebView。已在 Windows Edge 和 Android 14 模拟器上验证，真机兼容性与实体打印效果仍待验证。
 
 ## 照片和草稿存在哪里？
 
@@ -78,11 +101,11 @@ npm run dev
 
 > [!IMPORTANT]
 > **分享用 PDF，继续编辑用 ZIP。** 手帐保存在当前设备。卸载应用、清理浏览器数据、移动离线文件或换设备前，请先点「备份手帐」。在另一端通过「拾页 → 导入备份」恢复为新的一册。<br>
-> ZIP 未加密，包含导入的照片副本、原文件名、日期和文字，**也包括未入选和行程外的照片**。请自行保管。单个备份的导入上限为 450 MB。
+> 新版可导入 0.1.0 备份，旧版无法打开新版备份。升级前请先备份。ZIP 未加密，包含自制贴纸、导入的照片副本、原文件名、日期和文字，**也包括未入选和行程外的照片**。请自行保管。单个备份的导入上限为 450 MB。
 
 ## 设计与实现
 
-- [产品规划与开源调研](docs/产品规划与开源调研.md) · 从排版小动物、EMMO、Taste Skill 与 PPT Master 中借鉴了什么
+- [产品规划与开源调研](docs/产品规划与开源调研.md) · 模板方法、五个手帐项目的复用范围与素材出处
 - [开发指南](docs/开发指南.md) · Preact、TypeScript、Canvas、Android WebView 与模板扩展
-- [验收记录](docs/验收记录.md) · 192 页排版检查、Android 截图、跨设备备份与 PDF 校验
+- [验收记录](docs/验收记录.md) · 288 页排版检查、Android 截图、跨设备备份与 PDF 校验
 - [摄影署名](assets/photos/credits.json) · [字体与第三方许可](THIRD_PARTY_NOTICES.txt) · 样书使用公开摄影作品，行程和文字为创作示例

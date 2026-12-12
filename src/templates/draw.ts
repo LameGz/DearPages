@@ -1,4 +1,4 @@
-import type {Book,Sheet,Images,Photo,Box,Template,Mood} from '../types.ts'
+import type {Book,Sheet,Images,Photo,Box,Rect,Template,Mood} from '../types.ts'
 import {templateById,moods} from './catalog.ts'
 import {calendar,pad,lines,shortCaption,splitChars} from './paginate.ts'
 
@@ -43,9 +43,18 @@ export class Pen {
   t:Template
   images:Images
   boxes:Box[]=[]
+  protectedAreas?:Rect[]
   constructor(c:CanvasRenderingContext2D,book:Book,page:Sheet,images:Images){
     this.c=c;this.book=book;this.page=page;this.t=templateById[page.theme];this.images=images
     c.lineJoin='round';c.lineCap='round';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
+  }
+  avoid(x:number,y:number,w:number,h:number){
+    if(!this.protectedAreas)return
+    const m=this.c.getTransform()
+    const sx=W/this.c.canvas.width,sy=H/this.c.canvas.height
+    const cx=(m.a*x+m.c*y+m.e)*sx,cy=(m.b*x+m.d*y+m.f)*sy
+    const rw=(Math.abs(m.a*w)+Math.abs(m.c*h))*sx,rh=(Math.abs(m.b*w)+Math.abs(m.d*h))*sy
+    this.protectedAreas.push({x:cx-rw/2,y:cy-rh/2,w:rw,h:rh})
   }
   scoped(draw:()=>void){this.c.save();try{draw()}finally{this.c.restore()}}
   at(x:number,y:number,angle:number,draw:()=>void,scale=1){
@@ -92,6 +101,8 @@ export class Pen {
     const glyphs=splitChars(value)
     const width=c.measureText(value).width+tracking*Math.max(0,glyphs.length-1)
     if(width>max){size*=max/width;this.font(face,size,bold);tracking*=max/width}
+    const visible=Math.min(width,max)
+    this.avoid(x+(align==='center'?0:align==='right'?-1:1)*visible/2,y,visible+8,size*1.23)
     if(!tracking){c.fillText(value,x,y,max);return Math.min(max,width)}
     const widths=glyphs.map(s=>c.measureText(s).width)
     const real=widths.reduce((a,b)=>a+b,0)+tracking*(glyphs.length-1)
@@ -142,6 +153,7 @@ export class Pen {
     parts.slice(0,2).forEach((str,i)=>this.text(str,x,y+i*line,size,face,color,max,align))
   }
   face(id:Mood|'',x:number,y:number,r:number,angle=0){
+    this.avoid(x,y,2*r,2*r)
     const mood=moods.find(m=>m.id===id)
     const pen='#393329'
     this.at(x,y,angle,()=>{
@@ -170,6 +182,7 @@ export class Pen {
   tape(x:number,y:number,w:number,h:number,angle:number,color:string,pattern:'plain'|'stripe'|'dot'='plain'){
     this.at(x,y,angle,()=>{
       this.scoped(()=>{
+        this.avoid(0,0,w,h)
         const c=this.c;c.beginPath()
         for(let j=0;j<=10;j++)c.lineTo(-w/2+(j%2)*4,-h/2+h*j/10)
         for(let j=10;j>=0;j--)c.lineTo(w/2-(j%2)*4,-h/2+h*j/10)

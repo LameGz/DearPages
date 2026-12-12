@@ -3,6 +3,11 @@ import {useEffect,useRef,useState,useMemo} from 'preact/hooks'
 import {CheckCheck,ChevronDown,ChevronLeft,CircleHelp,Download,ImagePlus,Info,LibraryBig,LoaderCircle,Maximize2,Minimize2,PenLine,Plus,Redo2,Undo2,X} from 'lucide-preact'
 import './style.css'
 import './mobile.css'
+import './stickers/studio.css'
+import {useStickers,type StickerDialog} from './stickers/tools.ts'
+import {Stickers,TextDialog,LayersDialog} from './stickers/panel.tsx'
+import {StickerSurface} from './stickers/surface.tsx'
+import {Maker} from './stickers/maker.tsx'
 import type {Book,Photo,Sheet,Theme,PrintOptions} from './types.ts'
 import {useJournal} from './journal.ts'
 import {pageImages,discardImages} from './storage.ts'
@@ -17,7 +22,7 @@ import {Logo,Art,Modal,PageList,SheetNav,swipe} from './ui.tsx'
 import {TripForm,Library,About,PhotoEditor} from './dialogs.tsx'
 import {Templates,Photos,Notes,tabs,type Tab} from './panels.tsx'
 import {PrintPanel} from './printPanel.tsx'
-type Dialog='library'|'new'|'details'|'reader'|'photo'|'pages'|'about'|'help'|null
+type Dialog=StickerDialog|'library'|'new'|'details'|'reader'|'photo'|'pages'|'about'|'help'|null
 type Work={done:number;total:number;label:string}
 type Task=()=>Promise<unknown>
 function App(){
@@ -47,6 +52,8 @@ function App(){
   const pages=useMemo(()=>paginate(book),[book])
   const index=Math.min(position,Math.max(0,pages.length-1))
   const page:Sheet|undefined=pages[index]
+  const stickerTools=useStickers(book,page,change,message,setDialog)
+  const stick=tab==='stickers'
   const selected=book.photos.find(p=>p.id===selectedId)
   function message(text:string){
     window.clearTimeout(timer.current)
@@ -62,8 +69,9 @@ function App(){
     try{await task()}catch(e){message((e as Error)?.message||'处理失败，请重试')}
     finally{setWork(null);setCanStop(false);busy.current=false}
   }
-  function go(n:number){setPosition(Math.max(0,Math.min(n,pages.length-1)));setZoom(false)}
+  function go(n:number){stickerTools.select('');setPosition(Math.max(0,Math.min(n,pages.length-1)));setZoom(false)}
   function jump(next:Tab){
+    if(next!=='stickers')stickerTools.select('')
     setDialog(null);setTab(next)
     if(scrollRef.current)scrollRef.current.scrollTop=0
   }
@@ -180,7 +188,7 @@ function App(){
       }else if(kind==='image'){
         if(!page)return
         const canvas=document.createElement('canvas')
-        paint(canvas,book,page,await pageImages(page.photos,'full'),1748)
+        paint(canvas,book,page,await pageImages(page.photos,'full',book.stickers?.[page.key]),1748)
         blob=await jpeg(canvas,.955);canvas.width=1
         filename=name+'-第'+page.number+'页.jpg'
       }else{
@@ -204,12 +212,14 @@ function App(){
     window.shiyeBack=()=>{
       if(work)return true
       if(dialog){close();return true}
+      if(stick&&stickerTools.active){stickerTools.select('');return true}
       if(tab!=='templates'){jump('templates');return true}
       return false
     }
     const key=(e:KeyboardEvent)=>{
       if(e.key==='Escape'&&dialog&&!work){close();return}
       if((e.target as HTMLElement)?.matches('input,textarea,select,[contenteditable=true]')||work||dialog&&dialog!=='reader')return
+      if(stick&&stickerTools.active&&e.key==='Escape'){stickerTools.select('');return}
       if(e.key==='ArrowLeft')go(index-1)
       if(e.key==='ArrowRight')go(index+1)
       if(!dialog&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();move(e.shiftKey?'redo':'undo')}
@@ -244,23 +254,24 @@ function App(){
       <aside class="page-rail"><PageList {...listProps}/></aside>
       <section class="stage" aria-label="手帐预览">
         <div class="stage-bar">
-          <span class="stage-date">{page?.kind==='cover'?'封面':page?.kind==='notes'?'手记':page?dayLabel(page):'等待选片'}{page&&<i/>}{page?.kind==='cover'?yearSpan(book):page?.date?.replaceAll('-','.')}</span>
+          {stick&&stickerTools.active?<span class="stage-date stick-help">拖动贴纸 · 拉右下角旋转和缩放</span>:<span class="stage-date">{page?.kind==='cover'?'封面':page?.kind==='notes'?'手记':page?dayLabel(page):'等待选片'}{page&&<i/>}{page?.kind==='cover'?yearSpan(book):page?.date?.replaceAll('-','.')}</span>}
           <div class="stage-actions">
             <button class="icon" title="撤销" aria-label="撤销" onClick={()=>move('undo')} disabled={!journal.canUndo}><Undo2 size={17}/></button>
             <button class="icon" title="重做" aria-label="重做" onClick={()=>move('redo')} disabled={!journal.canRedo}><Redo2 size={17}/></button>
           </div>
           <button class="usage" onClick={()=>setDialog('help')}><CircleHelp size={15}/>使用提示</button>
         </div>
-        <div class="paper-space" {...swipe(index,go)}>
+        <div class="paper-space" {...(stick?{}:swipe(index,go))}>
         {page?<div key={page.key} class="paper-stack">
-          <Art book={book} sheet={page} width={1240} onPhoto={openPhoto}/>
+          <Art book={book} sheet={page} width={1240} onPhoto={stick?undefined:openPhoto} baseOnly={stick} onBoxes={(boxes,avoid)=>{stickerTools.boxes.current=boxes;stickerTools.avoid.current=avoid}}/>
+          {stick&&<StickerSurface tools={stickerTools}/>}
         </div>:<div class="blank-page">
           <div><ImagePlus size={42} strokeWidth={1.35}/><h2>{book.title}</h2><p>{yearSpan(book)}</p></div>
           <button class="solid" onClick={book.photos.length?()=>jump('photos'):add}><Plus size={17}/>{book.photos.length?'选择要入册的照片':'添加旅行照片'}</button>
         </div>}
         </div>
         {page?<div class="stage-bottom">
-          <span class="stage-tip"><PenLine size={14}/>点照片，写下这一刻</span>
+          <span class="stage-tip"><PenLine size={14}/>{stick?'拖动贴纸，拉角调整':'点照片，写下这一刻'}</span>
           <SheetNav {...listProps} contents={()=>setDialog('pages')} expand={()=>setDialog('reader')}/>
         </div>:<div class="stage-bottom"/>}
       </section>
@@ -269,12 +280,13 @@ function App(){
           <button key={id} type="button" class={tab===id?'active':''} aria-pressed={tab===id} onClick={()=>jump(id)}><Icon size={20} strokeWidth={tab===id?2.1:1.7}/><span>{label}</span></button>
         )}</nav>
         <div class="panel" ref={scrollRef} key={tab}>
-          {tab!=='templates'&&<div class="mobile-return"><button onClick={()=>jump('templates')}><ChevronLeft size={17}/>返回预览</button><span>{book.title}</span>
+          {tab!=='templates'&&!stick&&<div class="mobile-return"><button onClick={()=>jump('templates')}><ChevronLeft size={17}/>返回预览</button><span>{book.title}</span>
             <button class="icon" aria-label="撤销" onClick={()=>move('undo')} disabled={!journal.canUndo}><Undo2 size={18}/></button>
             <button class="icon" aria-label="重做" onClick={()=>move('redo')} disabled={!journal.canRedo}><Redo2 size={18}/></button>
           </div>}
           {journal.storageError&&<p class="callout alert">{journal.storageError}</p>}
-          {tab==='templates'&&<Templates book={book} page={page} choose={setTheme} scope={scope} setScope={setScope}/>}
+          {tab==='templates'&&<Templates book={book} page={page} choose={setTheme} scope={scope} setScope={setScope} decorate={()=>{stickerTools.arrange();jump('stickers')}}/>}
+          {stick&&<Stickers tools={stickerTools} pickPhotos={()=>jump('photos')}/>}
           {tab==='photos'&&<>
             {report&&<div class="callout"><span>{report}</span><button aria-label="收起选片结果" onClick={()=>setReport('')}><X size={14}/></button></div>}
             <Photos book={book} change={change} edit={openPhoto} details={()=>setDialog('details')} add={add} scan={()=>nativePick('scan')} auto={auto} limit={limit} setLimit={setLimit} reasons={reasons} write={()=>{if(page?.kind==='cover')go(1);jump('notes')}}/>
@@ -286,6 +298,9 @@ function App(){
     </div>
     <input type="file" hidden ref={picker} accept="image/*" multiple aria-label="导入照片" onChange={e=>{const files=Array.from(e.currentTarget.files||[]);e.currentTarget.value='';if(files.length)run(()=>addFiles(files))}}/>
     <input type="file" hidden ref={restorePicker} accept=".zip,application/zip" aria-label="导入手帐备份" onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)run(()=>restore(file))}}/>
+    {dialog==='cut'&&<Maker tools={stickerTools} close={close}/>}
+    {dialog==='layers'&&<LayersDialog tools={stickerTools} pages={pages} close={close}/>}
+    {dialog==='stickerText'&&<TextDialog tools={stickerTools} close={close}/>}
     {dialog==='library'&&<Library books={books} book={book} close={close} choose={choose} create={addBook} backup={b=>output('backup',b)}
       remove={b=>run(async()=>{await journal.remove(b);setPosition(0);setReport('');setReasons({});message(b.demo?'已还原示例':'已移除手帐')})}
       restore={()=>native?nativePick('backup'):restorePicker.current?.click()} about={()=>setDialog('about')}/>}
@@ -303,7 +318,8 @@ function App(){
       <h3>01　告诉拾页旅行日期</h3><p>点「新建」，写一句“12 月 2 日到 5 日去了镰仓”。核对起止日期，再从相册添加照片。</p>
       <h3>02　把喜欢的照片留下</h3><p>可以自己点选，或设定每天最多几张后自动选片。星标照片会保留。日期不对，点照片下方的铅笔就能修改。</p>
       <h3>03　为每张图写点什么</h3><p>点纸上的照片写手记或调整取景。切到「配文」还可以给当天起标题、调整照片顺序。</p>
-      <h3>04　换模板，印成册</h3><p>「整本」统一换样式，「本页」只替换这一页。「打印」可加封面、调照片密度、导出 PDF 和可编辑备份。</p>
+      <h3>04　给纸面加贴纸</h3><p>点「贴纸」挑选图案或「帮我搭配」。拖动位置，拉右下角旋转缩放。便签、气泡和字条能改文字。「自制」可以剪照片或导入透明图。重新分页后消失的贴纸可以从「本页」找回。</p>
+      <h3>05　换模板，印成册</h3><p>「整本」统一换样式，「本页」只替换这一页。「打印」可加封面、调照片密度、导出 PDF 和可编辑备份。</p>
       <button class="solid block" onClick={addBook}>新建手帐</button>
     </div></Modal>}
     {dialog==='reader'&&page&&<div class={'reader'+(zoom?' enlarged':'')} role="dialog" aria-modal="true" aria-label="全屏阅读">

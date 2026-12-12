@@ -15,6 +15,7 @@ export interface NativeResult{
 }
 interface ShiyeBridge{
   choose():void
+  chooseCut():void
   scan(from:string,to:string):void
   chooseBackup():void
   read(token:string,offset:number):string
@@ -44,16 +45,17 @@ window.shiyeSaved=error=>{
   const resolve=resolveSaved;resolveSaved=undefined
   resolve?.(error)
 }
-export async function pickNative(action:'choose'|'scan'|'backup',range:Range){
+export async function pickNative(action:'choose'|'scan'|'backup'|'cut',range:Range){
   if(!native||resolveIn)throw new Error('请先完成上一次选择')
   return await new Promise<NativeResult>(resolve=>{
     resolveIn=resolve
     if(action==='choose')native.choose()
+    else if(action==='cut')native.chooseCut()
     else if(action==='scan')native.scan(range.from,range.to)
     else native.chooseBackup()
   })
 }
-export async function incomingFile(item:NativeItem,backup=false){
+export async function incomingFile(item:NativeItem,backup=false,cut=false){
   const chunks:Uint8Array<ArrayBuffer>[]=[]
   let offset=0
   for(;;){
@@ -68,7 +70,7 @@ export async function incomingFile(item:NativeItem,backup=false){
   }
   if(!backup)item.original=native!.original()
   if(!offset)throw new Error('没有读到文件内容')
-  return new File(chunks,item.name,{type:backup?'application/zip':'image/jpeg',lastModified:item.modified})
+  return new File(chunks,item.name,{type:backup?'application/zip':cut?'image/png':'image/jpeg',lastModified:item.modified})
 }
 function dataPart(b:Blob){
   return new Promise<string>((ok,fail)=>{

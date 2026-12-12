@@ -151,9 +151,9 @@ export function PhotoEditor({book,photo,close,back,discard,done,remove}:{book:Bo
 export function About({close}:{close:()=>void}){
   return <Modal title="关于拾页" close={close}>
     <div class="modal-body about-copy">
-      <p>拾页 · 旅行手帐　0.1.0</p>
+      <p>拾页 · DearPages　0.2.0</p>
       <p>一册手帐由你选中的照片和手记组成。日期识别、选片和排版均在本机完成。相似度、亮度和清晰度只是选片参考，星标照片优先保留。</p>
-      <p>图片副本长边最多 3200 像素。PDF 用整页图片保留手帐外观，文字不可直接编辑。请另存 ZIP 备份，以便日后修改。备份包含这本手帐中未入选的照片，不会加密。</p>
+      <p>图片副本长边最多 3200 像素。PDF 用整页图片保留手帐外观，文字不可直接编辑。请另存 ZIP 备份，以便日后修改。备份包含自制贴纸和这本手帐中未入选的照片，不会加密。</p>
       <h3>示例作品</h3>
       <p>镰仓行程、日期和文字均为创作示例。照片来自 Unsplash，拍摄者和原图编号如下。</p>
       <div class="credits">{credits.map(c=><div key={c.file}>{c.author}<span>{c.file}</span></div>)}</div>

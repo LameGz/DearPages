@@ -35,7 +35,7 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
     private static final String HOST="appassets.androidplatform.net";
     private static final String ENTRY="https://"+HOST+"/index.html";
-    private static final int OPEN=21, BACKUP=22, SAVE=23, PERMISSION=24;
+    private static final int OPEN=21, BACKUP=22, SAVE=23, PERMISSION=24, CUT=25;
     private final ExecutorService pool=Executors.newSingleThreadExecutor();
     private WebView web;
     private LocalBridge bridge;
@@ -94,20 +94,20 @@ public final class MainActivity extends Activity {
     private void saved(String message){
         js("window.shiyeSaved("+JSONObject.quote(message)+")");
     }
-    void pick(boolean zip){
+    void pick(boolean zip,boolean cut){
         try{
             Intent intent;
             if(!zip&&Build.VERSION.SDK_INT>=33){
                 intent=new Intent(MediaStore.ACTION_PICK_IMAGES);
                 intent.setType("image/*");
-                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX,MediaStore.getPickImagesMaxLimit());
+                if(!cut)intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX,MediaStore.getPickImagesMaxLimit());
             }else{
                 intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType(zip?"*/*":"image/*");
-                if(!zip)intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);
+                if(!zip&&!cut)intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);
             }
-            startActivityForResult(intent,zip?BACKUP:OPEN);
+            startActivityForResult(intent,zip?BACKUP:cut?CUT:OPEN);
         }catch(Exception ex){failure("系统文件选择器不可用，请检查系统相册或文件管理器。");}
     }
     private boolean granted(String permission){return checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
@@ -169,7 +169,7 @@ public final class MainActivity extends Activity {
             });
             return;
         }
-        if(code!=OPEN&&code!=BACKUP)return;
+        if(code!=OPEN&&code!=BACKUP&&code!=CUT)return;
         if(status!=RESULT_OK||data==null){
             js("window.shiyeIncoming({canceled:true})");return;
         }
@@ -179,7 +179,7 @@ public final class MainActivity extends Activity {
         if(data.getData()!=null)uris.add(data.getData());
         uris.remove(null);
         pool.execute(()->{
-            try{bridge.selected(new ArrayList<>(uris),code==BACKUP);}
+            try{bridge.selected(new ArrayList<>(uris),code==BACKUP,code==CUT);}
             catch(Exception ex){failure("无法打开所选文件，请重试。");}
         });
     }

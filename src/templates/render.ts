@@ -1,17 +1,20 @@
+import {decal} from '../stickers/draw.ts'
+import {travelCover,ticket,comic,dream,weekly} from './travel.ts'
 import {Pen,W,H} from './draw.ts'
 import {press,quiet,atlas,film} from './editorial.ts'
 import {post,mood,field,scrap} from './handmade.ts'
 import {stamp,cancellation,branch,shine,waves,flower,plane,sun} from './ornaments.ts'
-import type {Book,Images,Sheet,Box,Theme} from '../types.ts'
+import type {Book,Images,Sheet,Box,Theme,Rect} from '../types.ts'
 import {pad,yearSpan,dayLabel} from './paginate.ts'
 
-const masters:Record<Theme,(pen:Pen)=>void>={scrap,press,film,post,mood,quiet,field,atlas}
+const masters:Record<Theme,(pen:Pen)=>void>={scrap,press,film,post,mood,quiet,field,atlas,ticket,comic,dream,weekly}
 function cover(d:Pen){
   const {book:b,page:p,t:{ink,paper,accent}}=d
   const [a,second]=p.photos
   const title=b.title,place=b.place||'旅行手帐',dates=yearSpan(b)
   d.paper(p.theme==='scrap'?32:0,paper,'#75929435')
-  if(p.theme==='scrap'){
+  if(['dream','weekly','comic','ticket'].includes(p.theme))travelCover(d)
+  else if(p.theme==='scrap'){
     d.at(60,76,-3,()=>{
       d.text('Travel Journal',2,0,49,'script',accent,422)
       d.path('M-2 130Q173 120 488 130',undefined,'#f9ce6c',17)
@@ -128,14 +131,16 @@ function notes(d:Pen){
   }
   d.foot(ink,false)
 }
-export function paint(canvas:HTMLCanvasElement,book:Book,page:Sheet,images:Images,width:number):Box[]{
+export function paint(canvas:HTMLCanvasElement,book:Book,page:Sheet,images:Images,width:number,baseOnly=false,protectedAreas?:Rect[]):Box[]{
   const pw=Math.round(width),ph=Math.round(width*H/W)
   canvas.width=pw;canvas.height=ph
   const c=canvas.getContext('2d',{alpha:false})!
   c.setTransform(pw/W,0,0,ph/H,0,0)
   const pen=new Pen(c,book,page,images)
+  pen.protectedAreas=protectedAreas
   if(page.kind==='cover')cover(pen)
   else if(page.kind==='notes')notes(pen)
   else masters[page.theme](pen)
+  if(!baseOnly)for(const s of book.stickers?.[page.key]||[])decal(pen,s)
   return pen.boxes
 }

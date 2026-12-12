@@ -41,17 +41,25 @@ with ThreadingHTTPServer(('127.0.0.1',0),Local) as server, sync_playwright() as 
    for i,jpg in enumerate(data):
     (target/(t['id']+'-'+str(i)+'.jpg')).write_bytes(base64.b64decode(jpg))
   print('Gallery',len(themes),'themes')
+  swatches=page.evaluate("proof.designs.slice(0,-1).map((d,i)=>({name:d.label,group:d.group,img:proof.swatch(i)}))")
+  (target/'swatches.json').write_text(json.dumps(swatches,ensure_ascii=False),'utf-8')
  if '--matrix' in sys.argv:
   matrix=page.evaluate(Path('tests/matrix.js').read_text('utf-8'))
   print('Validated page compositions',matrix)
-  assert matrix==192
+  assert matrix==288
+  print('Checked sticker placements',page.evaluate('proof.stats()'))
   page.locator('#wall').screenshot(path='tmp/matrix.jpg',quality=90)
  if '--pdf' in sys.argv:
   Path('output/pdf').mkdir(exist_ok=True,parents=True)
-  for mode,name in [('sample','镰仓手帐-A5'),('catalog','八套手帐模板-封面与内页'),('two','镰仓手帐-A4双拼')]:
+  for i,jpg in enumerate(page.evaluate('proof.illustrated()')):
+   (folder/('sticker-'+str(i)+'.jpg')).write_bytes(base64.b64decode(jpg))
+  for mode,name in [('stickers','贴纸旅行手帐-A5'),('sample','镰仓手帐-A5'),('catalog','十二套手帐模板-封面与内页'),('two','镰仓手帐-A4双拼')]:
    with page.expect_download(timeout=180000) as download:
     page.evaluate("([name,mode])=>proof.make(name,mode)",[name+'.pdf',mode])
    download.value.save_as(Path('output/pdf')/(name+'.pdf'))
    print(name)
+  with page.expect_download() as download:
+   page.evaluate("proof.make('贴纸旅行手帐-可编辑.zip','archive')")
+  download.value.save_as(Path('output/贴纸旅行手帐-可编辑.zip'))
  browser.close()
  server.shutdown()

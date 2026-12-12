@@ -24,7 +24,7 @@ export type Progress=(done:number,total:number,label:string)=>void
 export async function createPDF(frames:Frame[],opt:PrintOptions,progress:Progress=()=>{},source?:(photos:Sheet['photos'])=>Promise<Images>){
   if(!frames.length)throw new Error('请先选择要放进手帐的照片')
   const doc=await PDFDocument.create()
-  doc.setTitle(frames[0].book.title);doc.setCreator('拾页 Shiye');doc.setLanguage('zh-CN')
+  doc.setTitle(frames[0].book.title);doc.setCreator('拾页 DearPages');doc.setLanguage('zh-CN')
   const plan=placement(opt)
   const canvas=document.createElement('canvas')
   try{
@@ -32,7 +32,7 @@ export async function createPDF(frames:Frame[],opt:PrintOptions,progress:Progres
       const {book,sheet}=frames[i]
       progress(i,frames.length,'正在排印第 '+(i+1)+' 页')
       await new Promise(resolve=>setTimeout(resolve,4))
-      const images=source?await source(sheet.photos):await pageImages(sheet.photos,'full')
+      const images=source?await source(sheet.photos):await pageImages(sheet.photos,'full',book.stickers?.[sheet.key])
       paint(canvas,book,sheet,images,plan.pixels)
       const photo=await doc.embedJpg(await (await jpeg(canvas,opt.dpi===300?.94:.91)).arrayBuffer())
       const index=i%plan.slots

@@ -43,7 +43,7 @@ export function PrintPanel({book,pages,index,change,toggleCover,opt,setOpt,run}:
     <div class="setting-line"><span>导出范围</span><div class="seg"><button aria-pressed={opt.range==='all'} onClick={()=>set({range:'all'})}>整本</button><button aria-pressed={opt.range==='one'} onClick={()=>set({range:'one'})}>当前页</button></div></div>
     <p class="small">打印时选择「实际大小」或 100% 比例。{opt.margin===0?'零留边需要打印机支持无边距打印。':'留边用于降低家用打印机裁边风险。'}</p>
     <div class="row"><button class="soft flex" disabled={!pages.length} onClick={()=>run('image')}><ImageDown size={16}/>本页图片</button><button class="soft flex" onClick={()=>run('backup')}><FileArchive size={16}/>备份手帐</button></div>
-    <p class="tiny">PDF 为图片版。{book.photos.some(p=>p.demo)?'示例照片沿用应用内的素材。':''}备份包含导入的照片副本（含未入选照片）和文字，未加密。可在「我的手帐」里重新导入。</p>
+    <p class="tiny">PDF 为图片版。{book.photos.some(p=>p.demo)?'示例照片沿用应用内的素材。':''}备份包含自制贴纸、导入的照片副本（含未入选照片）和文字，未加密。可在「我的手帐」里重新导入。</p>
     <div class="print-confirm"><button class="solid block" disabled={!count||!pages.length} onClick={()=>run('pdf')}><Download size={17}/>导出 PDF · {sheets} 张纸</button></div>
   </div>
 }

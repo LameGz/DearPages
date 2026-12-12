@@ -1,0 +1,126 @@
+{
+  "repository": "https://github.com/microsoft/fluentui-emoji",
+  "license": "MIT",
+  "files": [
+    {
+      "name": "Tram",
+      "source": "assets/Tram/Flat/tram_flat.svg",
+      "gitBlob": "b969430a57a86cc5da52abe8d2841f9903c8ca4a"
+    },
+    {
+      "name": "Camera",
+      "source": "assets/Camera/Flat/camera_flat.svg",
+      "gitBlob": "6c471cdb66eb41fefceac7fa999a78f54597af71"
+    },
+    {
+      "name": "Airplane",
+      "source": "assets/Airplane/Flat/airplane_flat.svg",
+      "gitBlob": "f506a849031d19c7989d62eb87015f0c2a90d90c"
+    },
+    {
+      "name": "Sailboat",
+      "source": "assets/Sailboat/Flat/sailboat_flat.svg",
+      "gitBlob": "280e0534325004a55f76e2f6a2b177df26550e4a"
+    },
+    {
+      "name": "Luggage",
+      "source": "assets/Luggage/Flat/luggage_flat.svg",
+      "gitBlob": "fa78403768eeba17b2ffbd6fa657ed9a2a08690e"
+    },
+    {
+      "name": "Bicycle",
+      "source": "assets/Bicycle/Flat/bicycle_flat.svg",
+      "gitBlob": "45eaec96f523f723d9ccba9ce9462592c3c32abe"
+    },
+    {
+      "name": "Ferris wheel",
+      "source": "assets/Ferris wheel/Flat/ferris_wheel_flat.svg",
+      "gitBlob": "3341bbd1e1f3af8369726f36ba64125b7e107533"
+    },
+    {
+      "name": "Passenger ship",
+      "source": "assets/Passenger ship/Flat/passenger_ship_flat.svg",
+      "gitBlob": "f821d49a4fb8c526c97aa2dc7d512b090a03d851"
+    },
+    {
+      "name": "Hot beverage",
+      "source": "assets/Hot beverage/Flat/hot_beverage_flat.svg",
+      "gitBlob": "f0a43273f2ee10001a50b70a3b4c757e305ef99c"
+    },
+    {
+      "name": "Dango",
+      "source": "assets/Dango/Flat/dango_flat.svg",
+      "gitBlob": "97a47dd5110fba27440fb45d2a9f0228bb7e67aa"
+    },
+    {
+      "name": "Croissant",
+      "source": "assets/Croissant/Flat/croissant_flat.svg",
+      "gitBlob": "d8e52c9c00346fec337f4030ca6ed75a37edb9e1"
+    },
+    {
+      "name": "Rice ball",
+      "source": "assets/Rice ball/Flat/rice_ball_flat.svg",
+      "gitBlob": "670132a883430c40a2e71b103f4076f50d493551"
+    },
+    {
+      "name": "Soft ice cream",
+      "source": "assets/Soft ice cream/Flat/soft_ice_cream_flat.svg",
+      "gitBlob": "b5aa363e90dc04881037ceb40291445d5d925ecc"
+    },
+    {
+      "name": "Strawberry",
+      "source": "assets/Strawberry/Flat/strawberry_flat.svg",
+      "gitBlob": "3255bf56507c9ece5541fd50695061cb534e9380"
+    },
+    {
+      "name": "Shortcake",
+      "source": "assets/Shortcake/Flat/shortcake_flat.svg",
+      "gitBlob": "4cbc3be2d7aa16138a803065b6284b0ce5b0513d"
+    },
+    {
+      "name": "Fish cake with swirl",
+      "source": "assets/Fish cake with swirl/Flat/fish_cake_with_swirl_flat.svg",
+      "gitBlob": "da3d14597fe2ba5a0e24f5b6eafaf7b4d382af18"
+    },
+    {
+      "name": "Cherry blossom",
+      "source": "assets/Cherry blossom/Flat/cherry_blossom_flat.svg",
+      "gitBlob": "fc3c0b595b4a7ef3ece5a70e5bebe7fbb39f517b"
+    },
+    {
+      "name": "Cat face",
+      "source": "assets/Cat face/Flat/cat_face_flat.svg",
+      "gitBlob": "a29d581e56e9f69afea40949dffc7284dbe1f218"
+    },
+    {
+      "name": "Spiral shell",
+      "source": "assets/Spiral shell/Flat/spiral_shell_flat.svg",
+      "gitBlob": "35d03637d47c0554775a5931dc5705992d5abd71"
+    },
+    {
+      "name": "Water wave",
+      "source": "assets/Water wave/Flat/water_wave_flat.svg",
+      "gitBlob": "3cd5cadbb9f130d54df7a6020f25237ab2d161f8"
+    },
+    {
+      "name": "Maple leaf",
+      "source": "assets/Maple leaf/Flat/maple_leaf_flat.svg",
+      "gitBlob": "6f60617fccbb50b4f172cb818718f900da75a1cf"
+    },
+    {
+      "name": "Sunflower",
+      "source": "assets/Sunflower/Flat/sunflower_flat.svg",
+      "gitBlob": "1083cf63748b82cb7ca52069f76c9aa6d37b486c"
+    },
+    {
+      "name": "Paw prints",
+      "source": "assets/Paw prints/Flat/paw_prints_flat.svg",
+      "gitBlob": "82b6332f6cf34dc39e103fbc14e2d53137279807"
+    },
+    {
+      "name": "Four leaf clover",
+      "source": "assets/Four leaf clover/Flat/four_leaf_clover_flat.svg",
+      "gitBlob": "6c1a3665343a3d9da92c049831a2d59d52beecfc"
+    }
+  ]
+}

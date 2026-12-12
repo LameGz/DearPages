@@ -10,7 +10,8 @@ out=Path("output")
 tmp=Path("tmp/ui")
 tmp.mkdir(exist_ok=True,parents=True)
 fixtures=[
- ('八套手帐模板-封面与内页',16,148,210,874,16),
+ ('十二套手帐模板-封面与内页',24,148,210,874,24),
+ ('贴纸旅行手帐-A5',5,148,210,1748,5),
  ('镰仓手帐-A5',5,148,210,1748,5),
  ('镰仓手帐-A4双拼',3,297,210,1636,5)
 ]
@@ -32,7 +33,7 @@ def check_pdf():
     assert count==images
     print('PASS PDF',name,length,'pages',count,'images',artwidth,'px')
 def check_files():
- f=out/'Shiye-0.1.0-android.apk'
+ f=out/'DearPages-0.2.0-android.apk'
  with zipfile.ZipFile(f) as z:
     assert z.testzip() is None
     assert not any('\\' in name for name in z.namelist())
@@ -48,7 +49,7 @@ def check_files():
  for line in (out/'SHA256SUMS.txt').read_text('utf-8').splitlines():
     digest,name=line.split('  ',1)
     assert hashlib.sha256((out/name).read_bytes()).hexdigest()==digest
- with zipfile.ZipFile(out/'Shiye-0.1.0-source.zip') as z:
+ with zipfile.ZipFile(out/'DearPages-0.2.0-source.zip') as z:
     assert z.testzip() is None
     files=z.namelist()
     for p in files:
@@ -56,13 +57,13 @@ def check_files():
         assert z.read(p)==local.read_bytes(),str(local)
     assert all(p.startswith('Shiye/') for p in files)
     print('PASS source',len(files),'files')
- with zipfile.ZipFile(out/'拾页-0.1.0-完整包.zip') as z:
+ with zipfile.ZipFile(out/'拾页-0.2.0-完整包.zip') as z:
     assert z.testzip() is None
     names=z.namelist()
-    assert len(names)==11 and 'Shiye-0.1.0/开始使用.html' in names
+    assert len(names)==14 and 'DearPages-0.2.0/开始使用.html' in names
     for item in names:
-        assert item.startswith('Shiye-0.1.0/')
-        assert z.read(item)==(out/item.removeprefix('Shiye-0.1.0/')).read_bytes()
+        assert item.startswith('DearPages-0.2.0/')
+        assert z.read(item)==(out/item.removeprefix('DearPages-0.2.0/')).read_bytes()
     print('PASS combined package with',len(names),'expected files')
 def check_html():
  files=['开始使用','产品规划与开源调研','验收记录']
@@ -91,10 +92,10 @@ def check_html():
                 assert p.evaluate("Array.from(document.querySelectorAll('nav a')).every(el=>el.offsetHeight<27)"),w
                 assert p.evaluate("""()=>{const h=document.querySelector('h1'),s=getComputedStyle(h);return Math.round(h.offsetHeight/parseFloat(s.lineHeight))===2}"""),w
             p.screenshot(path=str(tmp/('guide-'+str(i)+'-'+str(w)+'.jpg')),quality=90,animations='disabled')
-        if i==2:assert p.locator('.shots img').count()==6
+        if i==2:assert p.locator('.shots img').count()==9
         if i==0:
             p.set_viewport_size({'width':1140,'height':900})
-            assert p.locator('.tile').count()==8
+            assert p.locator('.tile').count()==12
             assert p.locator('.page-pick button').count()==4
             selection=p.evaluate("""async()=>{
               const pages=new Set()
@@ -113,7 +114,7 @@ def check_html():
               }
               return pages.size
             }""")
-            assert selection==40,selection
+            assert selection==60,selection
             p.locator('.desk button').last.click()
             assert p.locator('dialog').is_visible()
             p.locator('dialog img').evaluate('img=>img.decode()')
@@ -121,9 +122,9 @@ def check_html():
             p.locator('dialog').wait_for(state='hidden')
             p.locator('a.primary').click()
             p.locator('.paper-stack canvas[data-rendered]').wait_for(timeout=25000)
-            assert p.locator('.template-list .template').count()==8
+            assert p.locator('.template-list .template').count()==12
             assert p.locator('.art-error').count()==0
-            print('PASS gallery 40 pages, zoom and offline app')
+            print('PASS gallery 60 pages, zoom and offline app')
         print('PASS links and viewports',name)
     assert not errors,errors
     browser.close()
